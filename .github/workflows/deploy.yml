@@ -1,0 +1,323 @@
+name: Deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  # ─────────────────────────────────────────────
+  # Build Frontend & Deploy Everything via SSH
+  # ─────────────────────────────────────────────
+  deploy:
+    name:  Build & Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4.2.2
+
+      # ── Build Frontend ──
+      - name: Setup Node.js
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install dependencies
+        working-directory: ./frontend
+        run: npm ci
+
+      - name: Build for production
+        working-directory: ./frontend
+        run: npm run build
+        env:
+          VITE_API_URL: https://gymflow-backend.autopilotvirtual.com/api/v1
+          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: gymflow-75341.firebaseapp.com
+          VITE_FIREBASE_PROJECT_ID: gymflow-75341
+          VITE_FIREBASE_STORAGE_BUCKET: gymflow-75341.firebasestorage.app
+          VITE_FIREBASE_MESSAGING_SENDER_ID: "323559024543"
+          VITE_FIREBASE_APP_ID: "1:323559024543:web:530d2e05d6521c4c227faa"
+
+      # ── Deploy Backend via SCP (with retry) ──
+      - name: Deploy backend files (attempt 1)
+        id: deploy_backend_1
+        continue-on-error: true
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "backend/app/,backend/config/,backend/database/,backend/routes/,backend/resources/,backend/public/,backend/composer.json,backend/composer.lock,backend/artisan"
+          target: ${{ secrets.BACKEND_SERVER_DIR }}
+          strip_components: 1
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      - name: Wait before retry (backend)
+        if: steps.deploy_backend_1.outcome == 'failure'
+        run: |
+          echo "⏳ Backend deploy attempt 1 failed, waiting 60s before retry..."
+          sleep 60
+
+      - name: Deploy backend files (attempt 2)
+        if: steps.deploy_backend_1.outcome == 'failure'
+        id: deploy_backend_2
+        continue-on-error: true
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "backend/app/,backend/config/,backend/database/,backend/routes/,backend/resources/,backend/public/,backend/composer.json,backend/composer.lock,backend/artisan"
+          target: ${{ secrets.BACKEND_SERVER_DIR }}
+          strip_components: 1
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      - name: Wait before retry 2 (backend)
+        if: steps.deploy_backend_1.outcome == 'failure' && steps.deploy_backend_2.outcome == 'failure'
+        run: |
+          echo "⏳ Backend deploy attempt 2 failed, waiting 90s before retry..."
+          sleep 90
+
+      - name: Deploy backend files (attempt 3)
+        if: steps.deploy_backend_1.outcome == 'failure' && steps.deploy_backend_2.outcome == 'failure'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "backend/app/,backend/config/,backend/database/,backend/routes/,backend/resources/,backend/public/,backend/composer.json,backend/composer.lock,backend/artisan"
+          target: ${{ secrets.BACKEND_SERVER_DIR }}
+          strip_components: 1
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      # ── Wait between SCP transfers ──
+      - name: Wait between SCP transfers
+        run: sleep 45
+
+      # ── Deploy Frontend via SCP (with retry) ──
+      - name: Deploy frontend build (attempt 1)
+        id: deploy_frontend_1
+        continue-on-error: true
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "frontend/dist/*"
+          target: ${{ secrets.FRONTEND_SERVER_DIR }}
+          strip_components: 2
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      - name: Wait before retry (frontend)
+        if: steps.deploy_frontend_1.outcome == 'failure'
+        run: |
+          echo "⏳ Frontend deploy attempt 1 failed, waiting 60s before retry..."
+          sleep 60
+
+      - name: Deploy frontend build (attempt 2)
+        if: steps.deploy_frontend_1.outcome == 'failure'
+        id: deploy_frontend_2
+        continue-on-error: true
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "frontend/dist/*"
+          target: ${{ secrets.FRONTEND_SERVER_DIR }}
+          strip_components: 2
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      - name: Wait before retry 2 (frontend)
+        if: steps.deploy_frontend_1.outcome == 'failure' && steps.deploy_frontend_2.outcome == 'failure'
+        run: |
+          echo "⏳ Frontend deploy attempt 2 failed, waiting 90s before retry..."
+          sleep 90
+
+      - name: Deploy frontend build (attempt 3)
+        if: steps.deploy_frontend_1.outcome == 'failure' && steps.deploy_frontend_2.outcome == 'failure'
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          source: "frontend/dist/*"
+          target: ${{ secrets.FRONTEND_SERVER_DIR }}
+          strip_components: 2
+          overwrite: true
+          timeout: 120s
+          command_timeout: 30m
+
+      # ── Wait before SSH commands ──
+      - name: Wait before SSH commands
+        run: sleep 45
+
+      # ── Post-deploy: Install dependencies, migrate, clear cache + Report ──
+      # (Merged into ONE SSH session to reduce connection count)
+      - name: Post-deploy setup & report (attempt 1)
+        id: post_deploy_1
+        continue-on-error: true
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          timeout: 120s
+          command_timeout: 30m
+          script: |
+            cd ${{ secrets.BACKEND_SERVER_DIR }}
+            PHP=/opt/alt/php84/usr/bin/php
+
+            # Only run composer install if composer.lock changed
+            NEW_HASH=$(md5sum composer.lock 2>/dev/null | cut -d' ' -f1)
+            OLD_HASH=$(cat .composer_hash 2>/dev/null)
+            if [ "$NEW_HASH" != "$OLD_HASH" ]; then
+              echo "📦 composer.lock changed — installing dependencies..."
+              $PHP $(which composer) install --no-dev --no-interaction --optimize-autoloader 2>&1
+              echo "$NEW_HASH" > .composer_hash
+            else
+              echo "📦 composer.lock unchanged — skipping install"
+            fi
+
+            # Run pending migrations
+            echo "🗄️ Checking for pending migrations..."
+            $PHP artisan migrate:status 2>&1 | grep -q "Pending" && {
+              echo "🗄️ Running pending migrations..."
+              $PHP artisan migrate --force 2>&1
+            } || echo "🗄️ No pending migrations"
+
+            # Ensure storage link and directories exist
+            echo "🔗 Ensuring storage link..."
+            $PHP artisan storage:link 2>/dev/null || true
+            mkdir -p storage/app/public/receipts
+            mkdir -p storage/app/public/profile-images
+
+            # Clear and rebuild caches
+            echo "🧹 Clearing caches..."
+            $PHP artisan config:clear 2>/dev/null || true
+            $PHP artisan route:clear 2>/dev/null || true
+            $PHP artisan view:clear 2>/dev/null || true
+            $PHP artisan config:cache 2>/dev/null || true
+            $PHP artisan route:cache 2>/dev/null || true
+
+            echo "✅ Post-deploy complete"
+
+            # ── Deployment Report ──
+            echo "═══════════════════════════════════════"
+            echo "   DEPLOYMENT COMPLETE"
+            echo "   $(date)"
+            echo "═══════════════════════════════════════"
+            echo ""
+            FRONTEND_COUNT=$(find ${{ secrets.FRONTEND_SERVER_DIR }} 2>/dev/null | wc -l)
+            BACKEND_COUNT=$(find ${{ secrets.BACKEND_SERVER_DIR }} 2>/dev/null | wc -l)
+            SYSTEM_TOTAL=$((FRONTEND_COUNT + BACKEND_COUNT))
+            echo " GymFlow System Inode Usage:"
+            echo "  Frontend (gymflow/):         $FRONTEND_COUNT inodes"
+            echo "  Backend  (gymflow-backend/):  $BACKEND_COUNT inodes"
+            echo "  ─────────────────────────────────"
+            echo "  System Total:                 $SYSTEM_TOTAL inodes"
+            echo ""
+            echo " Backend breakdown:"
+            for dir in app config database routes resources public vendor storage; do
+              COUNT=$(find ${{ secrets.BACKEND_SERVER_DIR }}/$dir 2>/dev/null | wc -l)
+              echo "    $dir/: $COUNT"
+            done
+            echo ""
+            echo " Account-wide: $(find ~ 2>/dev/null | wc -l) / 400,000 inodes"
+            echo "═══════════════════════════════════════"
+
+      - name: Wait before retry (post-deploy)
+        if: steps.post_deploy_1.outcome == 'failure'
+        run: |
+          echo "⏳ Post-deploy attempt 1 failed, waiting 60s before retry..."
+          sleep 60
+
+      - name: Post-deploy setup & report (attempt 2)
+        if: steps.post_deploy_1.outcome == 'failure'
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 65002
+          timeout: 120s
+          command_timeout: 30m
+          script: |
+            cd ${{ secrets.BACKEND_SERVER_DIR }}
+            PHP=/opt/alt/php84/usr/bin/php
+
+            # Only run composer install if composer.lock changed
+            NEW_HASH=$(md5sum composer.lock 2>/dev/null | cut -d' ' -f1)
+            OLD_HASH=$(cat .composer_hash 2>/dev/null)
+            if [ "$NEW_HASH" != "$OLD_HASH" ]; then
+              echo "📦 composer.lock changed — installing dependencies..."
+              $PHP $(which composer) install --no-dev --no-interaction --optimize-autoloader 2>&1
+              echo "$NEW_HASH" > .composer_hash
+            else
+              echo "📦 composer.lock unchanged — skipping install"
+            fi
+
+            # Run pending migrations
+            echo "🗄️ Checking for pending migrations..."
+            $PHP artisan migrate:status 2>&1 | grep -q "Pending" && {
+              echo "🗄️ Running pending migrations..."
+              $PHP artisan migrate --force 2>&1
+            } || echo "🗄️ No pending migrations"
+
+            # Ensure storage link and directories exist
+            echo "🔗 Ensuring storage link..."
+            $PHP artisan storage:link 2>/dev/null || true
+            mkdir -p storage/app/public/receipts
+            mkdir -p storage/app/public/profile-images
+
+            # Clear and rebuild caches
+            echo "🧹 Clearing caches..."
+            $PHP artisan config:clear 2>/dev/null || true
+            $PHP artisan route:clear 2>/dev/null || true
+            $PHP artisan view:clear 2>/dev/null || true
+            $PHP artisan config:cache 2>/dev/null || true
+            $PHP artisan route:cache 2>/dev/null || true
+
+            echo "✅ Post-deploy complete"
+
+            # ── Deployment Report ──
+            echo "═══════════════════════════════════════"
+            echo "   DEPLOYMENT COMPLETE"
+            echo "   $(date)"
+            echo "═══════════════════════════════════════"
+            echo ""
+            FRONTEND_COUNT=$(find ${{ secrets.FRONTEND_SERVER_DIR }} 2>/dev/null | wc -l)
+            BACKEND_COUNT=$(find ${{ secrets.BACKEND_SERVER_DIR }} 2>/dev/null | wc -l)
+            SYSTEM_TOTAL=$((FRONTEND_COUNT + BACKEND_COUNT))
+            echo " GymFlow System Inode Usage:"
+            echo "  Frontend (gymflow/):         $FRONTEND_COUNT inodes"
+            echo "  Backend  (gymflow-backend/):  $BACKEND_COUNT inodes"
+            echo "  ─────────────────────────────────"
+            echo "  System Total:                 $SYSTEM_TOTAL inodes"
+            echo ""
+            echo " Backend breakdown:"
+            for dir in app config database routes resources public vendor storage; do
+              COUNT=$(find ${{ secrets.BACKEND_SERVER_DIR }}/$dir 2>/dev/null | wc -l)
+              echo "    $dir/: $COUNT"
+            done
+            echo ""
+            echo " Account-wide: $(find ~ 2>/dev/null | wc -l) / 400,000 inodes"
+            echo "═══════════════════════════════════════"

@@ -1,0 +1,219 @@
+header.sa-header-root.header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px 15px 24px;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 100;
+}
+
+.sa-header-root .header-title {
+  flex: 0 0 auto;
+}
+
+.sa-header-root .header-title h1 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 4px 0;
+}
+
+.sa-header-root .header-title p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.sa-header-root .header-search {
+  position: relative;
+  width: 280px;
+}
+
+.sa-header-root .header-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+.sa-header-root .header-search input {
+  width: 100%;
+  padding: 10px 12px 10px 40px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9fafb;
+}
+
+.sa-header-root .header-search input:focus {
+  border-color: #2563eb;
+  background: white;
+}
+
+.sa-header-root .header-search input::placeholder {
+  color: #9ca3af;
+}
+
+.sa-header-root .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.sa-header-root .header-notification {
+  position: relative;
+  background: white;
+  color: #6b7280;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 50% !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-left: 4px;
+}
+
+.sa-header-root .header-notification:hover {
+  background: #f9fafb;
+  border-color: #d1d5db;
+}
+
+.sa-header-root .header-profile {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e5e7eb;
+  cursor: pointer;
+  overflow: visible;
+  margin-left: 4px;
+}
+
+.sa-header-root .profile-dropdown {
+  position: absolute;
+  top: 56px;
+  right: 0;
+  width: 280px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  z-index: 1000;
+  overflow: hidden;
+}
+
+/* Dark mode */
+body.dark-mode header.sa-header-root.header {
+  background: #1a1c2e;
+  border-bottom-color: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .header-title h1 {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .header-title p {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-header-root .header-search input {
+  background: #2d2f45;
+  border-color: #3d3f55;
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .header-search input:focus {
+  border-color: #2563eb;
+  background: #1a1c2e;
+}
+
+body.dark-mode .sa-header-root .header-notification {
+  background: #1a1c2e;
+  border-color: #2d2f45 !important;
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-header-root .header-notification:hover {
+  background: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown {
+  background: #1a1c2e;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+body.dark-mode .sa-header-root .notifications-dropdown {
+  background: #1a1c2e;
+}
+
+body.dark-mode .sa-header-root .notifications-header h3 {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .notifications-section-title {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .notification-item {
+  background: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .notification-item:hover {
+  background: #3d3f55;
+}
+
+body.dark-mode .sa-header-root .notification-title {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .tab-btn {
+  background: #2d2f45;
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-header-root .tab-btn:hover {
+  background: #3d3f55;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown-header {
+  border-bottom-color: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown-name {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown-item {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown-item:hover {
+  background: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .profile-dropdown-footer {
+  border-top-color: #2d2f45;
+}
+
+body.dark-mode .sa-header-root .options-menu {
+  background: #1a1c2e;
+}
+
+body.dark-mode .sa-header-root .option-item {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-header-root .option-item:hover {
+  background: #2d2f45;
+}

@@ -1,0 +1,274 @@
+.sa-sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 240px;
+  background: white;
+  border-right: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sa-sidebar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 15px 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sa-sidebar-toggle-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.sa-sidebar-toggle-btn:hover {
+  background: #f3f4f6;
+  color: #1a1a2e;
+}
+
+.sa-sidebar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sa-sidebar-logo-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.sa-sidebar-logo-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.sa-sidebar-nav {
+  flex: 1;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+}
+
+.sa-sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+
+.sa-sidebar-nav-item:hover {
+  background: #f3f4f6;
+  color: #1a1a2e;
+}
+
+.sa-sidebar-nav-item.active {
+  background: #2563eb;
+  color: white;
+}
+
+/* Logout Modal Styles */
+.sa-logout-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.sa-logout-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  width: 400px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.sa-logout-modal-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 24px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sa-logout-modal-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sa-logout-modal h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 12px 0;
+}
+
+.sa-logout-modal p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0 0 28px 0;
+  line-height: 1.5;
+}
+
+.sa-logout-confirm-btn {
+  width: 100%;
+  padding: 14px 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+
+.sa-logout-confirm-btn:hover {
+  background: #1d4ed8;
+}
+
+.sa-logout-stay-btn {
+  width: 100%;
+  padding: 14px 24px;
+  background: transparent;
+  color: #374151;
+  border: none;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.sa-logout-stay-btn:hover {
+  color: #1a1a2e;
+}
+
+/* Collapsed sidebar */
+.sa-sidebar.collapsed {
+  width: 72px;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-header {
+  justify-content: center;
+  padding: 16px 12px 15px 12px;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-logo {
+  justify-content: center;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-logo-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-toggle-btn {
+  display: flex;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-nav {
+  padding: 16px 8px;
+  align-items: center;
+}
+
+.sa-sidebar.collapsed .sa-sidebar-nav-item {
+  justify-content: center;
+  padding: 12px;
+  width: 48px;
+  height: 48px;
+}
+
+/* Dark mode */
+body.dark-mode .sa-sidebar {
+  background: #1a1c2e;
+  border-right-color: #2d2f45;
+}
+
+body.dark-mode .sa-sidebar-header {
+  border-bottom-color: #2d2f45;
+}
+
+body.dark-mode .sa-sidebar-logo-text {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-sidebar-toggle-btn {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-sidebar-toggle-btn:hover {
+  background: #2d2f45;
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-sidebar-nav-item {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-sidebar-nav-item:hover {
+  background: #2d2f45;
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-sidebar-nav-item.active {
+  background: #2563eb;
+  color: white;
+}
+
+body.dark-mode .sa-logout-modal {
+  background: #1a1c2e;
+}
+
+body.dark-mode .sa-logout-modal h2 {
+  color: #e5e7eb;
+}
+
+body.dark-mode .sa-logout-modal p {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-logout-stay-btn {
+  color: #9ca3af;
+}
+
+body.dark-mode .sa-logout-stay-btn:hover {
+  color: #e5e7eb;
+}

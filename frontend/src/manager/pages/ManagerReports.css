@@ -1,0 +1,307 @@
+.mgr-reports-page {
+  max-width: 1400px;
+}
+
+/* Tabs */
+.mgr-reports-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.mgr-report-tab {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+}
+
+.mgr-report-tab:hover {
+  color: #374151;
+}
+
+.mgr-report-tab.active {
+  color: #2563eb;
+  border-bottom-color: #2563eb;
+}
+
+/* Toolbar */
+.mgr-reports-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.mgr-reports-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.mgr-reports-date-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: white;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+}
+
+/* KPI Cards */
+.mgr-reports-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.mgr-reports-kpi-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mgr-reports-kpi-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.mgr-reports-kpi-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.mgr-reports-kpi-trend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  width: fit-content;
+}
+
+.mgr-reports-kpi-trend.positive {
+  color: #16a34a;
+}
+
+/* Chart Cards */
+.mgr-reports-chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 24px;
+}
+
+.mgr-reports-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.mgr-reports-chart-header h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.mgr-reports-chart-header p {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+}
+
+.mgr-reports-chart-content {
+  width: 100%;
+}
+
+.mgr-reports-empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+}
+
+.mgr-reports-no-data {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* Finance Charts Row */
+.mgr-reports-finance-charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.mgr-reports-finance-charts .mgr-reports-chart-card {
+  margin-bottom: 0;
+}
+
+.mgr-reports-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Date Dropdown Options */
+.mgr-reports-date-options {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  z-index: 50;
+  overflow: hidden;
+}
+
+.mgr-reports-date-option {
+  padding: 10px 16px;
+  font-size: 13px;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.mgr-reports-date-option:hover {
+  background: #f3f4f6;
+}
+
+.mgr-reports-date-option.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+/* Attendance Summary */
+.mgr-reports-attendance-summary {
+  display: flex;
+  gap: 32px;
+  padding: 16px 0;
+}
+
+.mgr-reports-attendance-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mgr-reports-metric-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.mgr-reports-metric-value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+/* Transactions Table */
+.mgr-reports-transactions-wrapper {
+  overflow-x: auto;
+}
+
+.mgr-reports-transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.mgr-reports-transactions-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.mgr-reports-transactions-table td {
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #374151;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.mgr-txn-date { color: #6b7280; font-size: 13px; }
+.mgr-txn-customer { font-weight: 500; }
+.mgr-txn-method { padding: 2px 8px; background: #f3f4f6; border-radius: 4px; font-size: 12px; }
+.mgr-txn-amount { font-weight: 600; color: #1a1a2e; }
+
+.mgr-txn-status { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.mgr-txn-status.completed { background: #dcfce7; color: #16a34a; }
+.mgr-txn-status.pending { background: #fef3c7; color: #d97706; }
+.mgr-txn-status.other { background: #f3f4f6; color: #6b7280; }
+
+/* Revenue Summary */
+.mgr-reports-revenue-summary { display: flex; flex-direction: column; }
+
+.mgr-reports-revenue-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.mgr-reports-revenue-row:last-child { border-bottom: none; }
+.mgr-reports-revenue-row span { font-size: 14px; color: #6b7280; }
+.mgr-reports-revenue-row strong { font-size: 14px; font-weight: 600; color: #1a1a2e; }
+
+/* ===== Dark Mode ===== */
+body.dark-mode .mgr-report-tab { color: #9ca3af; }
+body.dark-mode .mgr-report-tab:hover { color: #d1d5db; }
+body.dark-mode .mgr-report-tab.active { color: #60a5fa; border-bottom-color: #60a5fa; }
+body.dark-mode .mgr-reports-date-dropdown { background: #1a1c2e; border-color: #2d2f45; color: #d1d5db; }
+body.dark-mode .mgr-reports-date-options { background: #1a1c2e; border-color: #2d2f45; }
+body.dark-mode .mgr-reports-date-option { color: #d1d5db; }
+body.dark-mode .mgr-reports-date-option:hover { background: #2d2f45; }
+body.dark-mode .mgr-reports-date-option.active { background: rgba(37, 99, 235, 0.15); color: #60a5fa; }
+body.dark-mode .mgr-reports-kpi-card { background: #1a1c2e; border-color: #2d2f45; }
+body.dark-mode .mgr-reports-kpi-value { color: #f3f4f6; }
+body.dark-mode .mgr-reports-kpi-label { color: #9ca3af; }
+body.dark-mode .mgr-reports-chart-card { background: #1a1c2e; border-color: #2d2f45; }
+body.dark-mode .mgr-reports-chart-header h3 { color: #f3f4f6; }
+body.dark-mode .mgr-reports-chart-header p { color: #9ca3af; }
+body.dark-mode .mgr-reports-metric-value { color: #f3f4f6; }
+body.dark-mode .mgr-reports-metric-label { color: #9ca3af; }
+body.dark-mode .mgr-reports-transactions-table th { color: #9ca3af; border-bottom-color: #2d2f45; }
+body.dark-mode .mgr-reports-transactions-table td { color: #d1d5db; border-bottom-color: #2d2f45; }
+body.dark-mode .mgr-txn-amount { color: #f3f4f6; }
+body.dark-mode .mgr-txn-method { background: #2d2f45; color: #d1d5db; }
+body.dark-mode .mgr-reports-revenue-row { border-bottom-color: #2d2f45; }
+body.dark-mode .mgr-reports-revenue-row span { color: #9ca3af; }
+body.dark-mode .mgr-reports-revenue-row strong { color: #f3f4f6; }
+body.dark-mode .mgr-reports-no-data { color: #6b7280; }
+
+@media (max-width: 1200px) {
+  .mgr-reports-kpis {
+    grid-template-columns: 1fr;
+  }
+  
+  .mgr-reports-finance-charts {
+    grid-template-columns: 1fr;
+  }
+}

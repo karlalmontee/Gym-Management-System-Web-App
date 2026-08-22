@@ -1,0 +1,976 @@
+/* Modal Overlay */
+.guest-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+/* Add Guest Entry Modal */
+.guest-modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.guest-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 28px 0 28px;
+}
+
+.guest-modal-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.guest-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.guest-modal-close:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.guest-modal-body {
+  padding: 24px 28px;
+}
+
+/* Section Headers */
+.gm-section {
+  margin-bottom: 24px;
+}
+
+.gm-section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.gm-section-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gm-section-icon.green {
+  background: #ecfdf5;
+  color: #10b981;
+}
+
+.gm-section-icon.blue {
+  background: #eff6ff;
+  color: #2563eb;
+}
+
+.gm-section-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.gm-section-subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Form Fields */
+.gm-field {
+  margin-bottom: 16px;
+}
+
+.gm-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.gm-field label .gm-optional {
+  font-weight: 400;
+  color: #9ca3af;
+}
+
+.gm-field input,
+.gm-field select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: white;
+  transition: border-color 0.2s;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.gm-field input:focus,
+.gm-field select:focus {
+  border-color: #2563eb;
+}
+
+.gm-field input::placeholder {
+  color: #9ca3af;
+}
+
+.gm-field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Day Pass Toggle Row */
+.gm-daypass-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+}
+
+.gm-daypass-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gm-daypass-toggle {
+  position: relative;
+  display: inline-block;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.gm-daypass-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.gm-daypass-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #d1d5db;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.gm-daypass-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+.gm-daypass-toggle input:checked + .gm-daypass-slider {
+  background-color: #2563eb;
+}
+
+.gm-daypass-toggle input:checked + .gm-daypass-slider:before {
+  transform: translateX(20px);
+}
+
+.gm-daypass-text h4 {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 2px 0;
+}
+
+.gm-daypass-text p {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 0;
+}
+
+.gm-daypass-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gm-time-in {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.gm-time-in-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #2563eb;
+  letter-spacing: 0.5px;
+}
+
+.gm-time-in-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.gm-time-in-auto {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.gm-adjust-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+}
+
+.gm-adjust-btn:hover {
+  color: #1d4ed8;
+}
+
+/* Pass Fee */
+.gm-pass-fee {
+  margin-bottom: 20px;
+}
+
+.gm-pass-fee-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.gm-pass-fee-amount {
+  font-size: 36px;
+  font-weight: 800;
+  color: #2563eb;
+  line-height: 1;
+}
+
+.gm-pass-fee-currency {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 4px;
+}
+
+/* Payment Methods */
+.gm-payment-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.gm-payment-methods {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.gm-payment-card {
+  border: 2px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: white;
+}
+
+.gm-payment-card:hover {
+  border-color: #93c5fd;
+  background: #f8faff;
+}
+
+.gm-payment-card.selected {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: white;
+}
+
+.gm-payment-card-icon {
+  width: 36px;
+  height: 36px;
+  margin: 0 auto 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6b7280;
+}
+
+.gm-payment-card.selected .gm-payment-card-icon {
+  color: white;
+}
+
+.gm-payment-card-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin-bottom: 4px;
+}
+
+.gm-payment-card.selected .gm-payment-card-title {
+  color: white;
+}
+
+.gm-payment-card-desc {
+  font-size: 11px;
+  color: #6b7280;
+  line-height: 1.4;
+}
+
+.gm-payment-card.selected .gm-payment-card-desc {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Modal Footer */
+.guest-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 28px 24px 28px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.gm-cancel-btn {
+  padding: 10px 24px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.gm-cancel-btn:hover {
+  background: #f3f4f6;
+}
+
+.gm-pay-btn {
+  padding: 10px 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.gm-pay-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ========================================
+   Pay via Card Modal
+   ======================================== */
+.payment-process-modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  padding: 32px;
+}
+
+.payment-process-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.payment-process-close:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.payment-process-badge {
+  display: inline-block;
+  padding: 4px 14px;
+  background: #ecfdf5;
+  color: #059669;
+  border-radius: 16px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.payment-process-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.payment-process-amount {
+  font-size: 36px;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0 0 24px 0;
+}
+
+.payment-process-amount .pp-currency {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 4px;
+}
+
+/* Card Illustration */
+.card-illustration {
+  width: 240px;
+  margin: 0 auto 24px auto;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.card-illustration-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+.card-illustration-inner {
+  width: 180px;
+  height: 110px;
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #1a1a2e 50%, #1a1a2e 100%);
+  border-radius: 10px;
+  position: relative;
+}
+
+.card-chip {
+  position: absolute;
+  top: 30px;
+  left: 20px;
+  width: 36px;
+  height: 28px;
+  background: linear-gradient(135deg, #fde68a 0%, #fbbf24 100%);
+  border-radius: 4px;
+  border: 1px solid #d4a017;
+}
+
+.card-chip-lines {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 20px;
+  height: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-chip-line {
+  height: 1px;
+  background: #b8860b;
+  width: 100%;
+}
+
+.card-contactless {
+  position: absolute;
+  top: 28px;
+  left: 65px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.card-bottom-line {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+.payment-process-instruction {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.payment-process-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 20px 0;
+  line-height: 1.5;
+}
+
+.payment-secure-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0;
+  margin-bottom: 24px;
+}
+
+.payment-secure-line {
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+  max-width: 80px;
+}
+
+.payment-secure-text {
+  font-size: 10px;
+  font-weight: 600;
+  color: #9ca3af;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.payment-process-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.pp-cancel-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 20px;
+  background: white;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pp-cancel-btn:hover {
+  background: #f3f4f6;
+}
+
+.pp-checkin-btn {
+  padding: 10px 24px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pp-checkin-btn:hover {
+  background: #1d4ed8;
+}
+
+/* ========================================
+   Scan to Pay Modal (QR Code)
+   ======================================== */
+.qr-illustration {
+  width: 240px;
+  margin: 0 auto 24px auto;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.qr-illustration-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+.qr-gcash-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.qr-gcash-logo {
+  width: 24px;
+  height: 24px;
+  background: #007dfe;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.qr-gcash-text {
+  font-size: 14px;
+  font-weight: 800;
+  color: #007dfe;
+}
+
+.qr-scan-label {
+  font-size: 9px;
+  font-weight: 700;
+  color: #007dfe;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.qr-user-info {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.qr-user-name {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.qr-user-phone {
+  display: block;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.qr-code-box {
+  width: 120px;
+  height: 120px;
+  background: #1a1a2e;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: 2px;
+  padding: 8px;
+}
+
+.qr-cell {
+  background: white;
+  border-radius: 1px;
+}
+
+.qr-cell.dark {
+  background: #1a1a2e;
+}
+
+/* ========================================
+   Transaction Declined Modal
+   ======================================== */
+.declined-modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.declined-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fef2f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+}
+
+.declined-icon-inner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fecaca;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.declined-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.declined-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.declined-retry-btn {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 12px;
+}
+
+.declined-retry-btn:hover {
+  background: #1d4ed8;
+}
+
+.declined-cancel-btn {
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px;
+  transition: color 0.2s;
+}
+
+.declined-cancel-btn:hover {
+  color: #374151;
+}
+
+/* ========================================
+   Payment Successful Modal
+   ======================================== */
+.success-modal {
+  background: white;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 340px;
+  text-align: center;
+  padding: 32px 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  position: relative;
+}
+
+.success-modal-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.success-modal-close:hover {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.success-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #ecfdf5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+}
+
+.success-icon-inner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+
+.success-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 8px 0;
+}
+
+.success-desc {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+}
+
+.success-details {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.success-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.success-detail-row:last-child {
+  border-bottom: none;
+}
+
+.success-detail-label {
+  font-size: 13px;
+  color: #6b7280;
+}
+
+.success-detail-value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+.success-detail-value.blue {
+  color: #2563eb;
+}
+
+.success-print-btn {
+  width: 100%;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.success-print-btn:hover {
+  background: #1d4ed8;
+}
+
+.success-email-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #6b7280;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 8px;
+  width: 100%;
+  transition: color 0.2s;
+}
+
+.success-email-btn:hover {
+  color: #374151;
+}

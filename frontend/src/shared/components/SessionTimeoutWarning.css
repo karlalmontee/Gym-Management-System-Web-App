@@ -1,0 +1,114 @@
+.session-timeout-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  backdrop-filter: blur(4px);
+}
+
+.session-timeout-modal {
+  background: white;
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+.session-timeout-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+}
+
+.session-timeout-modal h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 8px;
+}
+
+.session-timeout-modal p {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+.session-timeout-countdown {
+  font-size: 48px;
+  font-weight: 700;
+  color: #dc2626;
+  margin: 16px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.session-timeout-sub {
+  margin-bottom: 24px !important;
+}
+
+.session-timeout-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.session-timeout-stay {
+  flex: 1;
+  padding: 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.session-timeout-stay:hover {
+  background: #1d4ed8;
+}
+
+.session-timeout-logout {
+  flex: 1;
+  padding: 12px;
+  background: white;
+  color: #dc2626;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.session-timeout-logout:hover {
+  background: #fef2f2;
+}
+
+body.dark-mode .session-timeout-modal {
+  background: #1e1e2d;
+}
+
+body.dark-mode .session-timeout-modal h2 {
+  color: #f3f4f6;
+}
+
+body.dark-mode .session-timeout-modal p {
+  color: #9ca3af;
+}
+
+body.dark-mode .session-timeout-logout {
+  background: #2a2a3d;
+  border-color: #5a2a2a;
+  color: #f87171;
+}

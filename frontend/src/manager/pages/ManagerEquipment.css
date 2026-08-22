@@ -1,0 +1,19 @@
+.mgr-equipment-page {
+  max-width: 1400px;
+}
+
+.mgr-equipment-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  border: 1px solid #e5e7eb;
+}
+
+.mgr-equipment-no-data {
+  color: #9ca3af;
+  font-size: 16px;
+}

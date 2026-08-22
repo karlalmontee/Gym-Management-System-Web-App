@@ -1,0 +1,34 @@
+# dependencies
+node_modules/
+/frontend/node_modules/
+/backend/vendor/
+
+# production
+/frontend/dist/
+
+# misc
+.DS_Store
+
+# local env files
+.env
+.env.*
+/backend/.env
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+/backend/storage/logs/*.log
+
+# editor / ide
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+
+# Laravel
+/backend/storage/*.key
+/backend/bootstrap/cache/*
+/backend/database/database.sqlite

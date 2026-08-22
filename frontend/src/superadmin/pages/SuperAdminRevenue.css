@@ -1,0 +1,480 @@
+.sa-revenue-page {
+  width: 100%;
+}
+
+/* Revenue Header */
+.sa-revenue-header {
+  margin-bottom: 32px;
+}
+
+.sa-revenue-header h2 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 4px 0;
+}
+
+.sa-revenue-header p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Revenue Stats Grid */
+.sa-revenue-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.sa-revenue-stat-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.sa-revenue-stat-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.sa-revenue-stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sa-revenue-stat-icon.blue {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.sa-revenue-stat-icon.green {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.sa-revenue-stat-icon.purple {
+  background: rgba(139, 92, 246, 0.1);
+  color: #8b5cf6;
+}
+
+.sa-revenue-stat-icon.orange {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.sa-revenue-stat-content {
+  flex: 1;
+}
+
+.sa-revenue-stat-label {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 0 0 4px 0;
+}
+
+.sa-revenue-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 4px 0;
+  height: 32px;
+  display: flex;
+  align-items: center;
+}
+
+.sa-revenue-stat-change {
+  font-size: 12px;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.sa-revenue-stat-change.positive {
+  color: #10b981;
+}
+
+.sa-revenue-stat-change.negative {
+  color: #ef4444;
+}
+
+/* Charts Row - Side by Side Layout */
+.sa-revenue-charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+  align-items: stretch;
+}
+
+/* Revenue Overview Section */
+.sa-revenue-overview-section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-revenue-chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  flex: 1;
+}
+
+/* Revenue by Branch Section */
+.sa-revenue-branch-section {
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.sa-branch-chart-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+  flex: 1;
+  text-align: left;
+}
+
+/* Chart Section */
+.sa-revenue-chart-section {
+  margin-bottom: 32px;
+}
+
+.sa-chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+
+.sa-chart-header h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 4px 0;
+}
+
+.sa-chart-header p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Branch Filters */
+.sa-branch-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.sa-branch-filter-icon {
+  color: #9ca3af;
+  margin-right: 2px;
+}
+
+.sa-branch-filter-btn {
+  padding: 5px 12px;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #374151;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sa-branch-filter-btn.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.sa-branch-filter-btn:hover:not(.active) {
+  background: #f3f4f6;
+}
+
+.sa-chart-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.sa-tab {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sa-tab.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.sa-tab:hover:not(.active) {
+  background: #f9fafb;
+}
+
+.sa-chart-content {
+  width: 100%;
+  padding: 24px 0 0 0;
+  border: none;
+}
+
+.sa-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a2e;
+  margin: 0 0 16px 0;
+}
+
+.sa-view-all-btn {
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: #f3f4f6;
+  color: #1a1a2e;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.sa-view-all-btn:hover {
+  background: #e5e7eb;
+  border-color: #d1d5db;
+}
+
+/* Recent Transactions Section */
+.sa-recent-transactions-section {
+  margin-bottom: 32px;
+}
+
+.sa-transactions-card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  border: 1px solid #e5e7eb;
+}
+
+/* Transactions header row */
+.sa-transactions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sa-section-subtitle {
+  font-size: 13px;
+  color: #6b7280;
+  margin: 4px 0 0 0;
+}
+
+.sa-transactions-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Search */
+.sa-tx-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sa-tx-search-icon {
+  position: absolute;
+  left: 10px;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+.sa-tx-search {
+  padding: 8px 12px 8px 32px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151;
+  background: white;
+  width: 210px;
+  transition: border-color 0.2s;
+}
+
+.sa-tx-search:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Status select */
+.sa-tx-status-select {
+  padding: 8px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #374151;
+  background: white;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.sa-tx-status-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+/* Sortable columns */
+.sa-sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.sa-sortable:hover { background: #f3f4f6; }
+
+.sa-table th.sa-sortable {
+  display: table-cell;
+}
+
+/* Empty states */
+.sa-empty-row {
+  text-align: center;
+  padding: 32px !important;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.sa-empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 250px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+.sa-table-wrapper {
+  overflow-x: auto;
+}
+
+.sa-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.sa-table th {
+  background: #f9fafb;
+  padding: 16px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.sa-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f4f6;
+  font-size: 14px;
+  color: #374151;
+}
+
+.sa-table tr:last-child td {
+  border-bottom: none;
+}
+
+.sa-table tr:hover {
+  background: #f9fafb;
+}
+
+.sa-status-badge {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.sa-status-badge.completed {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.sa-status-badge.pending {
+  background: rgba(245, 158, 11, 0.1);
+  color: #f59e0b;
+}
+
+.sa-status-badge.failed {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+.sa-status-badge.approved {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.sa-status-badge.rejected {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sa-revenue-page {
+    padding: 20px;
+  }
+
+  .sa-revenue-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .sa-revenue-charts-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .sa-chart-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .sa-table {
+    min-width: 600px;
+  }
+}
+
+@media (max-width: 480px) {
+  .sa-revenue-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,194 @@
+.mgs-staff-page { max-width: 1400px; }
+
+.mgs-staff-toolbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.mgs-toolbar-left { display: flex; align-items: center; gap: 16px; }
+.mgs-toolbar-right { display: flex; align-items: center; gap: 12px; }
+
+.mgs-filter-group { display: flex; gap: 8px; }
+.mgs-filter-tab { padding: 10px 24px; border-radius: 8px; font-size: 14px; font-weight: 500; color: #6b7280; background: white; border: 1px solid #e5e7eb; transition: all 0.2s; cursor: pointer; }
+.mgs-filter-tab:hover { color: #374151; background: #f9fafb; }
+.mgs-filter-tab.active { background: #2563eb; color: white; border-color: #2563eb; }
+
+.mgs-sort-btn { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 8px; background: white; font-size: 13px; color: #374151; cursor: pointer; }
+.mgs-sort-btn:hover { background: #f9fafb; border-color: #d1d5db; }
+
+.mgs-sort-dropdown-wrapper, .mgs-branch-dropdown-wrapper { position: relative; }
+.mgs-dropdown-menu { position: absolute; top: calc(100% + 4px); right: 0; background: white; border: 1px solid #e5e7eb; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); z-index: 50; min-width: 160px; max-height: 240px; overflow-y: auto; padding: 4px; }
+.mgs-dropdown-item { display: block; width: 100%; padding: 8px 12px; text-align: left; background: none; border: none; font-size: 13px; color: #374151; cursor: pointer; border-radius: 6px; }
+.mgs-dropdown-item:hover { background: #f3f4f6; }
+.mgs-dropdown-item.active { background: #eff6ff; color: #2563eb; font-weight: 500; }
+
+.mgs-branch-dropdown { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border: 1px solid #e5e7eb; border-radius: 8px; background: white; font-size: 13px; color: #374151; cursor: pointer; }
+
+.mgs-view-toggle-group { display: flex; align-items: center; background: white; border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; height: 40px; }
+.mgs-view-toggle-btn { padding: 8px 10px; background: transparent; color: #6b7280; border: none; border-right: 1px solid #e5e7eb; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; min-width: 40px; }
+.mgs-view-toggle-btn:last-child { border-right: none; }
+.mgs-view-toggle-btn:hover { background: #f9fafb; }
+.mgs-view-toggle-btn.active { background: #2563eb; color: white; }
+.mgs-view-toggle-btn svg { color: inherit; }
+
+.mgs-add-staff-btn { display: flex; align-items: center; gap: 8px; padding: 10px 16px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.mgs-add-staff-btn:hover { background: #1d4ed8; }
+
+/* Table */
+.mgs-staff-table { background: white; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+.mgs-staff-table table { width: 100%; border-collapse: collapse; }
+.mgs-staff-table th { text-align: left; padding: 16px 20px; font-size: 12px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; border-bottom: 1px solid #e5e7eb; }
+.mgs-staff-table td { padding: 16px 20px; font-size: 14px; color: #374151; border-bottom: 1px solid #f3f4f6; }
+.mgs-staff-table tr:hover { background: #f9fafb; }
+
+.mgs-staff-cell { display: flex; align-items: center; gap: 12px; }
+.mgs-staff-avatar { width: 40px; height: 40px; border-radius: 50%; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 14px; color: #374151; }
+.mgs-staff-avatar.large { width: 48px; height: 48px; font-size: 16px; }
+.mgs-staff-info { display: flex; flex-direction: column; }
+.mgs-staff-name { font-weight: 500; color: #1a1a2e; }
+.mgs-staff-email { font-size: 13px; color: #6b7280; }
+.mgs-staff-role { font-size: 13px; color: #6b7280; }
+
+.mgs-status-badge { display: inline-block; padding: 4px 12px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+.mgs-status-badge.active { background: #dcfce7; color: #16a34a; }
+.mgs-status-badge.on-leave { background: #fef3c7; color: #d97706; }
+
+.mgs-action-buttons { display: flex; gap: 8px; }
+.mgs-action-icon-btn { background: white; border: 1px solid #e5e7eb; padding: 8px; color: #6b7280; cursor: pointer; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+.mgs-action-icon-btn:hover { background: #f9fafb; border-color: #d1d5db; }
+.mgs-action-icon-btn.delete:hover { background: #fee2e2; border-color: #fecaca; color: #dc2626; }
+
+.mgs-action-btn { background: white; border: 1px solid #e5e7eb; padding: 8px; color: #6b7280; cursor: pointer; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; }
+.mgs-action-btn:hover { background: #f9fafb; border-color: #d1d5db; }
+
+/* Grid */
+.mgs-staff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.mgs-staff-card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+.mgs-card-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+.mgs-card-header .mgs-staff-info { flex: 1; }
+.mgs-card-body { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+.mgs-card-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #6b7280; }
+.mgs-card-row svg { color: #9ca3af; }
+.mgs-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid #f3f4f6; }
+.mgs-branch-name { font-size: 13px; color: #374151; }
+
+@media (max-width: 1200px) { .mgs-staff-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 768px) { .mgs-staff-grid { grid-template-columns: 1fr; } }
+
+/* Modals */
+.mgs-modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 20px; }
+.mgs-modal-container { background: white; border-radius: 12px; max-width: 800px; width: 100%; max-height: 90vh; display: flex; flex-direction: column; }
+.mgs-add-staff-modal { max-width: 800px !important; }
+.mgs-view-staff-modal { max-width: 780px; }
+.mgs-edit-staff-modal { max-width: 640px; }
+
+.mgs-modal-header-simple { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid #e5e7eb; }
+.mgs-modal-header-simple h2 { font-size: 18px; font-weight: 600; color: #1a1a2e; margin: 0; }
+.mgs-close-modal-btn { background: none; border: none; color: #6b7280; cursor: pointer; padding: 4px; border-radius: 4px; }
+.mgs-close-modal-btn:hover { background: #f3f4f6; color: #374151; }
+.mgs-modal-body-scroll { padding: 32px 40px; overflow-y: auto; flex: 1; }
+
+.mgs-photo-upload-section { margin-bottom: 24px; }
+.mgs-photo-label { display: block; font-size: 13px; font-weight: 500; color: #374151; margin-bottom: 12px; }
+.mgs-photo-upload-row { display: flex; align-items: center; gap: 20px; }
+.mgs-photo-placeholder-circle { width: 80px; height: 80px; border-radius: 50%; background: #f3f4f6; border: 2px dashed #d1d5db; display: flex; align-items: center; justify-content: center; color: #9ca3af; flex-shrink: 0; }
+.mgs-photo-placeholder-circle.has-image { background: #e5e7eb; border: none; font-size: 24px; font-weight: 600; color: #374151; }
+.mgs-photo-upload-content { display: flex; flex-direction: column; gap: 8px; }
+.mgs-photo-actions { display: flex; gap: 12px; }
+.mgs-upload-btn, .mgs-camera-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; color: #374151; cursor: pointer; }
+.mgs-upload-btn:hover, .mgs-camera-btn:hover { background: #f9fafb; }
+.mgs-photo-hint { font-size: 12px; color: #9ca3af; }
+
+.mgs-staff-form-fields { display: flex; flex-direction: column; gap: 12px; }
+.mgs-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }
+.mgs-form-row .mgs-form-group:only-child { grid-column: 1 / -1; }
+.mgs-form-group { margin-bottom: 0; width: 100%; min-width: 0; }
+.mgs-form-group-full { grid-column: 1 / -1; }
+.mgs-form-group label { display: block; font-size: 13px; font-weight: 500; color: #374151; margin-bottom: 10px; }
+.mgs-form-group input, .mgs-form-group select { width: 100%; padding: 10px 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; color: #1a1a2e; background: white; box-sizing: border-box; }
+.mgs-form-group input:focus, .mgs-form-group select:focus { outline: none; border-color: #2563eb; }
+.mgs-form-group input::placeholder { color: #9ca3af; }
+.mgs-form-group select { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 40px; }
+
+.mgs-modal-footer { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px; border-top: 1px solid #e5e7eb; background: #f9fafb; border-radius: 0 0 12px 12px; }
+.mgs-cancel-btn { padding: 10px 20px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 14px; font-weight: 500; color: #374151; cursor: pointer; }
+.mgs-cancel-btn:hover { background: #f9fafb; }
+.mgs-submit-btn { padding: 10px 20px; background: #2563eb; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; color: white; cursor: pointer; }
+.mgs-submit-btn:hover { background: #1d4ed8; }
+
+/* View Staff Modal */
+.mgs-staff-profile-header { display: flex; align-items: center; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid #e5e7eb; margin-bottom: 24px; }
+.mgs-staff-profile-avatar-wrapper { position: relative; flex-shrink: 0; }
+.mgs-staff-profile-avatar { width: 80px; height: 80px; border-radius: 50%; background: #e5e7eb; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 600; color: #374151; }
+.mgs-status-dot { position: absolute; bottom: 8px; right: 8px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid white; }
+.mgs-status-dot.active { background: #16a34a; }
+.mgs-staff-profile-info { flex: 1; }
+.mgs-staff-profile-info h3 { font-size: 20px; font-weight: 600; color: #1a1a2e; margin: 0 0 10px 0; }
+.mgs-staff-profile-meta { display: flex; align-items: center; gap: 10px; }
+.mgs-staff-role-badge, .mgs-staff-branch-badge { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: #6b7280; background: #f3f4f6; padding: 4px 10px; border-radius: 4px; }
+.mgs-staff-profile-actions { display: flex; gap: 8px; }
+.mgs-edit-profile-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: white; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 13px; color: #374151; cursor: pointer; }
+.mgs-edit-profile-btn:hover { background: #f9fafb; }
+.mgs-deactivate-btn { display: flex; align-items: center; gap: 6px; padding: 8px 16px; background: white; border: 1px solid #fecaca; border-radius: 8px; font-size: 13px; color: #dc2626; cursor: pointer; }
+.mgs-deactivate-btn:hover { background: #fef2f2; }
+
+.mgs-view-staff-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 24px; }
+.mgs-view-staff-left, .mgs-view-staff-right { display: flex; flex-direction: column; gap: 24px; }
+
+.mgs-staff-details-section { margin-bottom: 24px; }
+.mgs-section-header-view { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.mgs-section-header-view h4 { font-size: 15px; font-weight: 600; color: #1a1a2e; margin: 0; }
+.mgs-section-subtitle { font-size: 12px; color: #9ca3af; margin: 0; }
+.mgs-section-icon-circle-blue { width: 32px; height: 32px; border-radius: 8px; background: #eff6ff; display: flex; align-items: center; justify-content: center; color: #2563eb; flex-shrink: 0; }
+
+.mgs-details-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.mgs-detail-item { display: flex; flex-direction: column; gap: 4px; }
+.mgs-detail-label { font-size: 12px; color: #6b7280; }
+.mgs-detail-value { font-size: 14px; color: #1a1a2e; font-weight: 500; }
+
+.mgs-employment-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 16px 20px; display: flex; gap: 60px; }
+.mgs-employment-item { display: flex; flex-direction: column; gap: 6px; }
+.mgs-employment-label { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+.mgs-employment-value { font-size: 14px; color: #1a1a2e; font-weight: 500; }
+.mgs-employment-value.mgs-employee-id { color: #2563eb; }
+
+.mgs-access-permissions-view { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+.mgs-access-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.mgs-access-title { font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; }
+.mgs-access-edit-btn { font-size: 11px; font-weight: 600; color: #2563eb; background: none; border: none; cursor: pointer; text-transform: uppercase; letter-spacing: 0.5px; }
+.mgs-access-edit-btn:hover { text-decoration: underline; }
+.mgs-access-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.mgs-access-tag { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: white; border: 1px solid #e5e7eb; border-radius: 6px; font-size: 12px; color: #374151; }
+
+.mgs-recent-activity-view { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; }
+.mgs-recent-activity-title { font-size: 11px; font-weight: 600; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 16px; }
+.mgs-activity-list { display: flex; flex-direction: column; gap: 16px; }
+.mgs-activity-item { display: flex; gap: 12px; align-items: flex-start; }
+.mgs-activity-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.mgs-activity-icon.blue { background: #eff6ff; color: #2563eb; }
+.mgs-activity-icon.green { background: #dcfce7; color: #16a34a; }
+.mgs-activity-icon.gray { background: #f3f4f6; color: #6b7280; }
+.mgs-activity-content { display: flex; flex-direction: column; gap: 2px; }
+.mgs-activity-text { font-size: 13px; color: #1a1a2e; font-weight: 500; }
+.mgs-activity-meta { font-size: 12px; color: #9ca3af; }
+
+.mgs-attendance-history-table { margin-top: 16px; }
+.mgs-attendance-history-table table { width: 100%; border-collapse: collapse; }
+.mgs-attendance-history-table thead { background: #f9fafb; }
+.mgs-attendance-history-table thead th:first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+.mgs-attendance-history-table thead th:last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+.mgs-attendance-history-table th { text-align: left; font-size: 12px; color: #6b7280; font-weight: 500; padding: 12px 16px; border-bottom: none; }
+.mgs-attendance-history-table td { padding: 16px; font-size: 14px; color: #1a1a2e; border-bottom: 1px solid #f3f4f6; }
+.mgs-attendance-history-table tr:last-child td { border-bottom: none; }
+.mgs-time-in { color: #1a1a2e !important; }
+.mgs-time-out { color: #1a1a2e !important; }
+
+.mgs-modal-footer-center { display: flex; justify-content: flex-end; padding: 16px 24px; border-top: 1px solid #e5e7eb; }
+.mgs-close-btn-outline { padding: 10px 32px; background: #2563eb; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; color: white; cursor: pointer; }
+.mgs-close-btn-outline:hover { background: #1d4ed8; }
+
+/* Delete Modal */
+.mgs-delete-modal { max-width: 480px; width: 480px; }
+.mgs-delete-modal-content { text-align: center; padding: 24px; }
+.mgs-delete-icon { width: 56px; height: 56px; border-radius: 50%; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; }
+.mgs-delete-modal-content h3 { font-size: 18px; font-weight: 600; color: #1a1a2e; margin: 0 0 12px 0; }
+.mgs-delete-modal-content p { font-size: 14px; color: #6b7280; margin: 0 0 24px 0; line-height: 1.5; }
+.mgs-delete-modal-actions { display: flex; gap: 12px; justify-content: center; }
+.mgs-delete-confirm-btn { padding: 10px 24px; background: #dc2626; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; color: white; cursor: pointer; }
+.mgs-delete-confirm-btn:hover { background: #b91c1c; }
